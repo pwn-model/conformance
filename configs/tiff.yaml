@@ -1,0 +1,32 @@
+# Like base.yaml, but for a landscape initialized from a GeoTIFF file instead of
+# randomly: InitFromTiff replaces the documented initialization of the landscape.
+# All other parameters are the documented ones.
+
+seed: 1
+
+remove: [WorldSize, InitGrids, InitTrees]
+
+first_systems:
+  - type: InitFromTiff
+    # Relative to the output directory, out/tiff/go/ or out/tiff/julia/.
+    path: ../../../../pwn/testdata/test.tif
+    band: pine
+    compare: eq
+    value: 1
+    # Higher than by default, as the landscape is small.
+    damage_prevalence: 0.2
+    beetle_prevalence: 0.5
+
+systems:
+  - type: CSV
+    observer:
+      type: TreePopulation
+    file: tree_pop.csv
+  - type: CSV
+    observer:
+      type: TreeColonization
+    file: tree_col.csv
+  - type: CSV
+    observer:
+      type: TreeDamage
+    file: tree_damage.csv

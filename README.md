@@ -14,6 +14,9 @@ which holds what is not a model parameter (seed, reporters).
 As both models reject unknown and missing parameters, running them with it also checks
 that the documented parameters are exactly those the models take.
 
+A second config, with [`configs/tiff.yaml`](https://github.com/pwn-model/conformance/blob/main/configs/tiff.yaml)
+instead of `base.yaml`, initializes the landscape from a GeoTIFF file (`InitFromTiff`) instead of randomly.
+
 Further, the documented parameters themselves are checked,
 as well as that the default configs shipped with both models match them.
 
@@ -29,7 +32,15 @@ scripts/run_julia.sh                # runs the Julia model with out/default.yaml
 python scripts/compare.py           # compares the outputs as numbers, non-zero exit on mismatch
 ```
 
-The run scripts optionally take another config file and output directory as arguments.
+The scripts optionally take other config files and output directories as arguments.
+For the landscape from a GeoTIFF file:
+
+```sh
+python scripts/params_to_config.py -b configs/tiff.yaml -o out/tiff.yaml
+scripts/run_go.sh out/tiff.yaml out/tiff/go
+scripts/run_julia.sh out/tiff.yaml out/tiff/julia
+python scripts/compare.py out/tiff/go out/tiff/julia
+```
 
 The Python scripts require [PyYAML](https://pypi.org/project/PyYAML/) (except `compare.py`).
 
